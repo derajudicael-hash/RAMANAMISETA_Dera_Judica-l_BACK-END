@@ -1,0 +1,30 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdGVzQG1haWwuY29tIiwiaWF0IjoxNzc1NzcyMjY3LCJleHAiOjE3NzU3NzU4Njd9.opo1gFUaJbDpRCksp8mShZOyUwb6urPGGlxGwb1s_eE
+
+POST http://localhost:5000/dera/dera1/categories
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+Content-Type: application/json
+
+{
+  "nom": "Test"
+}
+
+### Créer une autre catégorie
+POST http://localhost:5000/dera/dera1/categories
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+Content-Type: application/json
+
+{
+  "nom": "Sport"
+}
+
+### Voir toutes les catégories
+GET http://localhost:5000/dera/dera1/categories
+x-dera-token: dera1
+
+### Supprimer une catégorie par ID
+DELETE http://localhost:5000/dera/dera1/categories/20
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+
