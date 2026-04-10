@@ -1,0 +1,46 @@
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdGVzQG1haWwuY29tIiwiaWF0IjoxNzc1NzcyMjY3LCJleHAiOjE3NzU3NzU4Njd9.opo1gFUaJbDpRCksp8mShZOyUwb6urPGGlxGwb1s_eE
+
+### 🔹 Register
+POST http://localhost:5000/dera/dera1/auth/register
+Content-Type: application/json
+
+{
+  "username": "Judicaël",
+  "email": "testes@mail.com",
+  "password": "12345678"
+}
+
+### 🔹 Login
+POST http://localhost:5000/dera/dera1/auth/login
+Content-Type: application/json
+
+{
+  "email": "testes@mail.com",
+  "password": "123456789"
+}
+
+### 🔹 TEST ROUTE PROTÉGÉE (ARTICLE)
+POST http://localhost:5000/dera/dera1/articles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QG1haWwuY29tIiwiaWF0IjoxNzc1Mjk0NDQ2LCJleHAiOjE3NzUyOTgwNDZ9.SXInDzgcFA7xRLMX6TSknOKDFEoTp56YCw-mSks3v4E
+DERA: dera1
+Content-Type: application/json
+
+{
+  "titre": "Article sécurisé",
+  "auteur": "Judicael",
+  "contenu": "Test avec JWT",
+  "categorie_id": 12
+}
+### Récupérer tous les articles (GET)   //ceci c'est ceci
+GET http://localhost:5000/dera/dera1/articles
+Authorization: Bearer {{token}}
+
+### Créer un article (POST)
+POST http://localhost:5000/dera/dera1/articles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+### Récupérer tous les articles (GET)  
+GET http://localhost:5000/dera/dera1/articles
+
