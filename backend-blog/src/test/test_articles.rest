@@ -1,0 +1,40 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdGVzQG1haWwuY29tIiwiaWF0IjoxNzc1NzcyMjY3LCJleHAiOjE3NzU3NzU4Njd9.opo1gFUaJbDpRCksp8mShZOyUwb6urPGGlxGwb1s_eE
+
+POST http://localhost:5000/dera/dera1/articles
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+Content-Type: application/json
+
+{
+  "titre": "Teste simple",
+  "auteur": "Judi",
+  "contenu": "Test ",
+  "categorie_id": 21
+}
+### Récupérer tous les articles (GET)
+GET http://localhost:5000/articles
+
+### Récupérer un article par ID (GET)
+GET http://localhost:5000/articles/1
+
+### Modifier un article par ID (PUT)
+PUT http://localhost:5000/articles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titre": "Article modifié",
+  "auteur": "Judicael",
+  "contenu": "Contenu mis à jour",
+  "categorie_id": 1
+}
+
+### Supprimer un article par ID (DELETE)
+DELETE http://localhost:5000/articles/13
+Authorization: Bearer {{token}}
+
+### Article complet (JOIN)
+GET http://localhost:5000dera/dera1/articles/full/19
+x-dera-token: dera1
+
+

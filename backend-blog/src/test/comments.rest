@@ -1,0 +1,34 @@
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdGVzQG1haWwuY29tIiwiaWF0IjoxNzc1NzcyMjY3LCJleHAiOjE3NzU3NzU4Njd9.opo1gFUaJbDpRCksp8mShZOyUwb6urPGGlxGwb1s_eE
+
+### Ajouter un commentaire
+POST http://localhost:5000/dera/dera1/comments
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+Content-Type: application/json
+
+{
+  "auteur": "Dieu",
+  "contenu": "voila le Le seigneur !",
+  "article_id": 20
+}
+
+### Ajouter un autre commentaire
+POST http://localhost:5000/dera/dera1/comments
+Authorization: Bearer {{token}}
+x-dera-token: dera1
+Content-Type: application/json
+
+{
+  "auteur": "Marie",
+  "contenu": "Très intéressant",
+  "article_id": 1
+}
+
+### Voir commentaires d’un article
+GET http://localhost:5000/dera/dera1/comments/article/1
+x-dera-token: dera1
+
+### Supprimer un commentaire par ID
+DELETE http://localhost:5000/dera/dera1/comments/1
+Authorization: Bearer {{token}}
+x-dera-token: dera1
